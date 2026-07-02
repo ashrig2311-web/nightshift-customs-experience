@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nightshift Customs">
+  <defs>
+    <linearGradient id="ns-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff5e95" />
+      <stop offset="100%" stop-color="#56e7ff" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#ns-gradient)" />
+  <text
+    x="32"
+    y="37"
+    fill="#101424"
+    font-family="Arial, sans-serif"
+    font-size="28"
+    font-weight="700"
+    text-anchor="middle"
+  >
+    NS
+  </text>
+</svg>

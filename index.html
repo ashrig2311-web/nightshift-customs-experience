@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nightshift Customs | Premium Console Skins & Faceplates</title>
+    <meta
+      name="description"
+      content="Shop original console skins, faceplates, and wraps compatible with PS5, PS5 Slim, and Xbox Series X in a premium interactive storefront."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="pointer-lens" aria-hidden="true"></div>
+    <div class="cursor-shell" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-core"></span>
+      <span class="cursor-label">Inspect</span>
+    </div>
+    <canvas class="signal-canvas" id="signal-canvas" aria-hidden="true"></canvas>
+
+    <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+      <div class="intro-overlay__grid"></div>
+      <div class="intro-overlay__beam"></div>
+      <div class="intro-overlay__copy">
+        <span>Nightshift Customs</span>
+        <strong>Signal Field Booting</strong>
+        <small>Custom surfaces, live motion, zero dead energy.</small>
+      </div>
+    </div>
+
+    <div class="site-noise"></div>
+    <div class="site-glow site-glow-one"></div>
+    <div class="site-glow site-glow-two"></div>
+    <div class="site-glow site-glow-three"></div>
+
+    <header class="site-header">
+      <a
+        class="brand magnetic-target"
+        href="#top"
+        aria-label="Nightshift Customs home"
+        data-cursor-text="Home"
+      >
+        <span class="brand-mark">NS</span>
+        <span class="brand-copy">
+          <strong>Nightshift Customs</strong>
+          <small>Independent console wrap concepts</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="magnetic-target" href="#shop" data-cursor-text="Jump">Drops</a>
+        <a class="magnetic-target" href="#builder" data-cursor-text="Jump">Bundle Builder</a>
+        <a class="magnetic-target" href="#template-lab" data-cursor-text="Jump">Template Lab</a>
+        <a class="magnetic-target" href="#reasons" data-cursor-text="Jump">Why It Hits</a>
+        <a class="magnetic-target" href="#faq" data-cursor-text="Jump">FAQ</a>
+      </nav>
+
+      <a class="header-cta magnetic-target" href="#shop" data-cursor-text="Shop">
+        Shop Skins
+      </a>
+    </header>
+
+    <main>
+      <section class="hero" id="top" data-tone="hero">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">Original wrap art. Console flex. No licensed-game claims.</p>
+          <h1>
+            Turn your setup into a
+            <span>neon after-hours showpiece.</span>
+          </h1>
+          <p class="hero-text">
+            Original skins, snap-on faceplates, and controller wraps that make
+            your room, stream, and shelf shots feel louder, cleaner, and more
+            cinematic without leaning on official game branding.
+          </p>
+          <p class="hero-legal">
+            Compatibility names are used descriptively only. The storefront is
+            independent and not endorsed by console makers or game publishers.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary magnetic-target" href="#shop" data-cursor-text="Shop">
+              Browse Drops
+            </a>
+            <a
+              class="button button-secondary magnetic-target"
+              href="#builder"
+              data-cursor-text="Build"
+            >
+              Build My Setup
+            </a>
+          </div>
+
+          <div class="hero-tags" aria-label="Platform categories">
+            <span>PS5 Skins</span>
+            <span>PS5 Faceplates</span>
+            <span>Xbox Series X Skins</span>
+            <span>Controller Wraps</span>
+          </div>
+
+          <div class="hero-stats">
+            <article class="stat-card">
+              <strong>3</strong>
+              <span>Core platform fits</span>
+            </article>
+            <article class="stat-card">
+              <strong>10</strong>
+              <span>Original design concepts</span>
+            </article>
+            <article class="stat-card">
+              <strong>1</strong>
+              <span>Visual language: premium neon</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-stage" data-reveal>
+          <div class="hero-stage__panel" data-cursor-text="Orbit">
+            <div class="status-row">
+              <span class="status-pill">Wave 01</span>
+              <span class="status-pill status-pill--ghost">Original artwork only</span>
+            </div>
+
+            <div class="console-scene">
+              <article class="console-card console-card--ps5 tilt-card" data-cursor-text="Preview">
+                <div class="console-card__shell console-card__shell--photo">
+                  <img
+                    class="console-card__image"
+                    src="./assets/product-renders/neon-heist-ps5.png"
+                    alt="Neon Heist PS5 skin package with multi-angle console and controller views"
+                    style="object-position: 68% 50%"
+                  />
+                </div>
+                <div class="console-card__meta">
+                  <small>PS5 Faceplate + Skin</small>
+                  <strong>Neon Heist</strong>
+                </div>
+              </article>
+
+              <article class="console-card console-card--xbox tilt-card" data-cursor-text="Preview">
+                <div class="console-card__shell console-card__shell--photo">
+                  <img
+                    class="console-card__image"
+                    src="./assets/product-renders/midnight-run-seriesx.png"
+                    alt="Midnight Run Xbox Series X wrap package with multi-angle tower and controller views"
+                    style="object-position: 62% 50%"
+                  />
+                </div>
+                <div class="console-card__meta">
+                  <small>Xbox Series X Wrap</small>
+                  <strong>Midnight Run</strong>
+                </div>
+              </article>
+
+              <article
+                class="console-card console-card--controller tilt-card"
+                data-cursor-text="Preview"
+              >
+                <div class="console-card__shell console-card__shell--photo">
+                  <img
+                    class="console-card__image"
+                    src="./assets/product-renders/coral-pulse-controller.png"
+                    alt="Coral Pulse controller wrap package with controller multi-angle views"
+                    style="object-position: 44% 52%"
+                  />
+                </div>
+                <div class="console-card__meta">
+                  <small>Controller Accent Wrap</small>
+                  <strong>Coral Pulse</strong>
+                </div>
+              </article>
+            </div>
+
+            <div class="stage-strip">
+              <span>Air-release vinyl</span>
+              <span>Tool-free faceplates</span>
+              <span>Made for content-worthy setups</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Brand promises" data-tone="hero">
+        <div class="ticker-track">
+          <span>Built for PS5 and PS5 Slim silhouettes</span>
+          <span>Xbox Series X wraps with clean edge coverage</span>
+          <span>Original neon-night palettes with no game-title branding</span>
+          <span>Fast choices when you buy on emotion and visual payoff</span>
+        </div>
+      </section>
+
+      <section class="reasons-section" id="reasons" data-tone="reasons">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Designed around gamer psychology</p>
+          <h2>See why your favorite setup ideas hit instantly.</h2>
+          <p>
+            You move faster when the upgrade feels immediate, expressive, and
+            easy to picture in your room. Every section is tuned to help you
+            imagine the payoff before doubt slows you down.
+          </p>
+        </div>
+
+        <div class="reason-grid">
+          <article class="reason-card tilt-card" data-reveal data-cursor-text="Read">
+            <span class="reason-index">01</span>
+            <h3>Instant status signal</h3>
+            <p>
+              The hero sells the social outcome first: your console looks rare,
+              stream-ready, and impossible to ignore.
+            </p>
+          </article>
+
+          <article class="reason-card tilt-card" data-reveal data-cursor-text="Read">
+            <span class="reason-index">02</span>
+            <h3>Choice without overload</h3>
+            <p>
+              Filtered drops keep the catalog tight so you can spot your fit
+              without scrolling through noise.
+            </p>
+          </article>
+
+          <article class="reason-card tilt-card" data-reveal data-cursor-text="Read">
+            <span class="reason-index">03</span>
+            <h3>Neo-noir energy</h3>
+            <p>
+              Neon, chrome, midnight black, and sunset coral carry nightlife
+              energy without borrowing official game logos, story art, or title
+              hype.
+            </p>
+          </article>
+
+          <article class="reason-card tilt-card" data-reveal data-cursor-text="Read">
+            <span class="reason-index">04</span>
+            <h3>Low-friction trust</h3>
+            <p>
+              Every card shows fit, finish, and install vibe first so you can
+              picture the upgrade before hesitation kicks in.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shop-section" id="shop" data-tone="shop">
+        <div class="section-heading section-heading--row" data-reveal>
+          <div>
+            <p class="eyebrow">Shop the drop</p>
+            <h2>Pick the console skin, faceplate, or wrap that fits your setup.</h2>
+          </div>
+          <p class="section-note">
+            Use the quick filters to jump straight to your console and compare
+            only the fits that actually match your hardware.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Product filters" data-reveal>
+          <button
+            class="filter-chip magnetic-target is-active"
+            type="button"
+            data-filter="all"
+            data-cursor-text="Filter"
+          >
+            All Drops
+          </button>
+          <button
+            class="filter-chip magnetic-target"
+            type="button"
+            data-filter="ps5-skin"
+            data-cursor-text="Filter"
+          >
+            PS5 Skins
+          </button>
+          <button
+            class="filter-chip magnetic-target"
+            type="button"
+            data-filter="ps5-faceplate"
+            data-cursor-text="Filter"
+          >
+            PS5 Faceplates
+          </button>
+          <button
+            class="filter-chip magnetic-target"
+            type="button"
+            data-filter="xbox-skin"
+            data-cursor-text="Filter"
+          >
+            Xbox Series X
+          </button>
+          <button
+            class="filter-chip magnetic-target"
+            type="button"
+            data-filter="controller"
+            data-cursor-text="Filter"
+          >
+            Controllers
+          </button>
+        </div>
+
+        <div class="product-grid" id="product-grid" data-reveal></div>
+      </section>
+
+      <section class="builder-section" id="builder" data-tone="builder">
+        <div class="builder-copy" data-reveal>
+          <p class="eyebrow">Bundle builder</p>
+          <h2>Pick your console mood and see your cleanest combo.</h2>
+          <p>
+            Start with your platform, choose the mood that feels right, and see
+            the bundle direction that makes the most sense for your setup.
+          </p>
+
+          <div class="builder-control-group">
+            <span>1. Choose platform</span>
+            <div class="toggle-row" id="platform-toggle">
+              <button
+                class="toggle-pill magnetic-target is-active"
+                type="button"
+                data-platform="ps5"
+                data-cursor-text="Tune"
+              >
+                PS5
+              </button>
+              <button
+                class="toggle-pill magnetic-target"
+                type="button"
+                data-platform="ps5-slim"
+                data-cursor-text="Tune"
+              >
+                PS5 Slim
+              </button>
+              <button
+                class="toggle-pill magnetic-target"
+                type="button"
+                data-platform="xbox"
+                data-cursor-text="Tune"
+              >
+                Series X
+              </button>
+            </div>
+          </div>
+
+          <div class="builder-control-group">
+            <span>2. Choose mood</span>
+            <div class="toggle-row" id="mood-toggle">
+              <button
+                class="toggle-pill magnetic-target is-active"
+                type="button"
+                data-mood="flashy"
+                data-cursor-text="Tune"
+              >
+                Flashy
+              </button>
+              <button
+                class="toggle-pill magnetic-target"
+                type="button"
+                data-mood="stealth"
+                data-cursor-text="Tune"
+              >
+                Stealth
+              </button>
+              <button
+                class="toggle-pill magnetic-target"
+                type="button"
+                data-mood="luxury"
+                data-cursor-text="Tune"
+              >
+                Luxury
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <article
+          class="bundle-card tilt-card"
+          id="bundle-card"
+          data-reveal
+          data-cursor-text="Bundle"
+        ></article>
+      </section>
+
+      <section class="template-section" id="template-lab" data-tone="template">
+        <div class="section-heading section-heading--row" data-reveal>
+          <div>
+            <p class="eyebrow">PlayStation template lab</p>
+            <h2>Start with a preset you love or build your own PlayStation template.</h2>
+          </div>
+          <p class="section-note">
+            Start with a preset already in the drop, then tune the palette,
+            finish, and controller sync until the whole setup feels like yours.
+          </p>
+        </div>
+
+        <div class="template-grid">
+          <article
+            class="template-panel template-panel--controls tilt-card"
+            data-reveal
+            data-cursor-text="Tune"
+          >
+            <div class="builder-control-group">
+              <span>1. Choose PlayStation fit</span>
+              <div class="toggle-row" id="template-type-toggle"></div>
+            </div>
+
+            <div class="builder-control-group">
+              <span>2. Choose workflow</span>
+              <div class="toggle-row" id="template-mode-toggle"></div>
+            </div>
+
+            <div class="builder-control-group">
+              <span>3. Start with a preset you already like</span>
+              <div class="template-preset-list" id="template-preset-list"></div>
+            </div>
+
+            <div class="builder-control-group">
+              <span>4. Refine the template</span>
+              <div class="template-control-grid">
+                <section class="template-control-card">
+                  <small>Base tone</small>
+                  <div class="template-swatch-group" id="template-base-swatches"></div>
+                </section>
+
+                <section class="template-control-card">
+                  <small>Accent tone</small>
+                  <div class="template-swatch-group" id="template-accent-swatches"></div>
+                </section>
+
+                <section class="template-control-card">
+                  <small>Secondary glow</small>
+                  <div class="template-swatch-group" id="template-secondary-swatches"></div>
+                </section>
+
+                <section class="template-control-card">
+                  <small>Pattern language</small>
+                  <div class="template-choice-grid" id="template-pattern-grid"></div>
+                </section>
+
+                <section class="template-control-card">
+                  <small>Finish</small>
+                  <div class="template-choice-grid" id="template-finish-grid"></div>
+                </section>
+
+                <section class="template-control-card">
+                  <small>Controller sync</small>
+                  <div class="template-choice-grid" id="template-controller-grid"></div>
+                </section>
+
+                <section class="template-control-card template-control-card--full">
+                  <small>Glow level</small>
+                  <label class="template-slider-row" for="template-glow-range">
+                    <input
+                      id="template-glow-range"
+                      class="template-glow-range"
+                      type="range"
+                      min="35"
+                      max="100"
+                      step="1"
+                      value="84"
+                    />
+                    <span id="template-glow-value">84%</span>
+                  </label>
+                </section>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="template-panel template-panel--preview tilt-card"
+            id="template-preview-card"
+            data-reveal
+            data-cursor-text="Preview"
+          >
+            <div class="template-preview-top">
+              <span class="bundle-label" id="template-preview-kicker">Preset mode</span>
+              <h3 id="template-preview-title">Neon Heist Preset</h3>
+              <p id="template-preview-copy">
+                See how a vivid PlayStation wrap system could look in your room
+                with matching controller energy and dramatic shelf presence.
+              </p>
+            </div>
+
+            <div class="template-preview-stage" id="template-preview-stage">
+              <div class="template-preview-orbit"></div>
+              <div class="template-console" id="template-console">
+                <div class="template-console__plate template-console__plate--left">
+                  <span class="template-console__art"></span>
+                </div>
+                <div class="template-console__core"></div>
+                <div class="template-console__plate template-console__plate--right">
+                  <span class="template-console__art"></span>
+                </div>
+              </div>
+
+              <div class="template-controller" id="template-controller">
+                <div class="template-controller__wing template-controller__wing--left"></div>
+                <div class="template-controller__wing template-controller__wing--right"></div>
+                <div class="template-controller__center"></div>
+                <div class="template-controller__art"></div>
+              </div>
+
+              <div class="template-cutlist" id="template-cutlist"></div>
+            </div>
+
+            <div class="template-summary">
+              <div class="template-summary__meta" id="template-summary-meta"></div>
+
+              <div class="bundle-bottom template-summary__bottom">
+                <div class="bundle-price">
+                  <span>Template path</span>
+                  <strong id="template-summary-mode">Use preset</strong>
+                </div>
+
+                <a
+                  class="button button-primary magnetic-target"
+                  href="#shop"
+                  data-cursor-text="Shop"
+                >
+                  Shop This Direction
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="spotlight-section" data-tone="spotlight">
+        <div
+          class="spotlight-card spotlight-card--large tilt-card"
+          data-reveal
+          data-cursor-text="Spotlight"
+        >
+          <p class="eyebrow">PS5 highlight</p>
+          <h2>Your PS5 silhouette does half the flexing before the lights even hit.</h2>
+          <p>
+            Skins grab attention, but matching faceplates create the full-body
+            transformation you notice the second you look across your room.
+          </p>
+        </div>
+
+        <div class="spotlight-stack">
+          <article class="spotlight-card tilt-card" data-reveal data-cursor-text="Spotlight">
+            <p class="eyebrow">Series X highlight</p>
+            <h3>Your Xbox wrap should feel monolithic, not busy.</h3>
+            <p>
+              The right Series X skin keeps your tower clean and cinematic with
+              disciplined contrast and tight edge coverage.
+            </p>
+          </article>
+
+          <article class="spotlight-card tilt-card" data-reveal data-cursor-text="Spotlight">
+            <p class="eyebrow">Room setup effect</p>
+            <h3>Your LEDs, desk mat, and thumbnails should all feel connected.</h3>
+            <p>
+              That visual harmony is what makes your setup look expensive
+              instead of randomly decorated.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="faq-section" id="faq" data-tone="faq">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Quick answers</p>
+          <h2>Everything you want to know before you click buy.</h2>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-card tilt-card" data-reveal data-cursor-text="Info">
+            <h3>Will these fit both PS5 models?</h3>
+            <p>
+              Some drops are built for the original PS5, some for PS5 Slim, and
+              some are Series X-only. Every card calls out the fit up front.
+            </p>
+          </article>
+
+          <article class="faq-card tilt-card" data-reveal data-cursor-text="Info">
+            <h3>Are these officially licensed accessories?</h3>
+            <p>
+              No. These are independent concept designs. Platform names are used
+              only to describe intended fit, not sponsorship, approval, or
+              publisher affiliation.
+            </p>
+          </article>
+
+          <article class="faq-card tilt-card" data-reveal data-cursor-text="Info">
+            <h3>Why put faceplates next to skins?</h3>
+            <p>
+              Because it is easier to picture your full setup upgrade when the
+              skin and faceplate options sit side by side.
+            </p>
+          </article>
+
+          <article class="faq-card tilt-card" data-reveal data-cursor-text="Info">
+            <h3>Can this work for streamers too?</h3>
+            <p>
+              Yes. Everything here is tuned to look sharp in your room cam,
+              shelf shots, and launch-night social posts.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <section class="site-assurance">
+      <p>
+        <strong>Independent storefront concept.</strong> All featured artwork is
+        original. Compatibility references such as PS5, PlayStation 5, Xbox,
+        and Xbox Series X are used only to identify fit. Product renders are
+        concept previews, not licensed packaging.
+      </p>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <strong>Nightshift Customs</strong>
+        <p>
+          Premium console-wrap concepts for hardware that should feel curated,
+          original, and stream-ready.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a class="magnetic-target" href="./disclaimer.html" data-cursor-text="Open">
+          Disclaimer
+        </a>
+        <a class="magnetic-target" href="./privacy.html" data-cursor-text="Open">
+          Privacy
+        </a>
+        <a class="magnetic-target" href="./terms.html" data-cursor-text="Open">
+          Terms
+        </a>
+      </div>
+
+      <p class="footer-note">
+        Nightshift Customs is an independent concept storefront and is not
+        affiliated with or endorsed by Sony Interactive Entertainment,
+        Microsoft, Rockstar Games, or Take-Two Interactive. Third-party console
+        names and trademarks are referenced only to describe compatibility.
+      </p>
+    </footer>
+
+    <div class="product-modal" id="product-modal" aria-hidden="true">
+      <button
+        class="product-modal__backdrop"
+        id="product-modal-backdrop"
+        type="button"
+        aria-label="Close product preview"
+      ></button>
+
+      <div
+        class="product-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-modal-title"
+      >
+        <button
+          class="product-modal__close magnetic-target"
+          id="product-modal-close"
+          type="button"
+          aria-label="Close product preview"
+          data-cursor-text="Close"
+        >
+          Close
+        </button>
+
+        <div class="product-modal__media">
+          <img id="product-modal-image" src="" alt="" />
+        </div>
+
+        <div class="product-modal__copy">
+          <p class="product-modal__eyebrow" id="product-modal-label"></p>
+          <h2 id="product-modal-title"></h2>
+          <p class="product-modal__view-label" id="product-modal-view-label"></p>
+          <p class="product-modal__description" id="product-modal-description"></p>
+
+          <div class="product-modal__thumbs" id="product-modal-thumbs"></div>
+        </div>
+
+        <div class="product-modal__nav">
+          <button
+            class="product-modal__nav-button magnetic-target"
+            id="product-modal-prev"
+            type="button"
+            data-cursor-text="Prev"
+          >
+            Previous View
+          </button>
+          <button
+            class="product-modal__nav-button magnetic-target"
+            id="product-modal-next"
+            type="button"
+            data-cursor-text="Next"
+          >
+            Next View
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
