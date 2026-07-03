@@ -57,9 +57,9 @@
 
       <nav class="site-nav" aria-label="Primary">
         <a class="magnetic-target" href="#shop" data-cursor-text="Jump">Drops</a>
-        <a class="magnetic-target" href="#builder" data-cursor-text="Jump">Bundle Builder</a>
-        <a class="magnetic-target" href="#template-lab" data-cursor-text="Jump">Template Lab</a>
-        <a class="magnetic-target" href="#reasons" data-cursor-text="Jump">Why It Hits</a>
+        <a class="magnetic-target" href="#builder" data-cursor-text="Jump">Loadout Builder</a>
+        <a class="magnetic-target" href="#template-lab" data-cursor-text="Jump">Design Lab</a>
+        <a class="magnetic-target" href="#experience" data-cursor-text="Jump">How It Unfolds</a>
         <a class="magnetic-target" href="#faq" data-cursor-text="Jump">FAQ</a>
       </nav>
 
@@ -248,6 +248,110 @@
         </div>
       </section>
 
+      <section class="journey-section" id="experience" data-tone="spotlight">
+        <div class="section-heading section-heading--row" data-reveal>
+          <div>
+            <p class="eyebrow">Confidence in stages</p>
+            <h2>Your upgrade journey should unfold in clear, satisfying steps.</h2>
+          </div>
+          <p class="section-note">
+            The flow starts with visual payoff, then reveals fit, finish, and
+            applied detail only when each detail helps you feel more certain.
+          </p>
+        </div>
+
+        <div class="journey-grid">
+          <aside
+            class="journey-panel tilt-card"
+            id="journey-panel"
+            data-reveal
+            data-cursor-text="Stage"
+          >
+            <div class="journey-panel__top">
+              <span class="journey-panel__kicker" id="journey-kicker">Stage 01</span>
+              <span class="journey-panel__meter" id="journey-meter">25%</span>
+            </div>
+
+            <div class="journey-screen" id="journey-screen">
+              <div class="journey-screen__grid"></div>
+              <div class="journey-screen__beam"></div>
+              <div class="journey-screen__console"></div>
+              <div class="journey-screen__controller"></div>
+            </div>
+
+            <h3 id="journey-title">See the silhouette first.</h3>
+            <p id="journey-copy">
+              The experience opens with the transformed setup so the reward
+              feels immediate before technical details start asking for effort.
+            </p>
+
+            <div class="journey-chips" id="journey-chips"></div>
+          </aside>
+
+          <div class="journey-list">
+            <article
+              class="journey-step tilt-card is-active"
+              data-journey-step="0"
+              data-reveal
+              data-cursor-text="Stage"
+              style="--reveal-delay: 80ms"
+            >
+              <span class="journey-step__index">01</span>
+              <h3>Feel the payoff in one glance</h3>
+              <p>
+                You see the upgraded setup first, so the idea of owning it
+                lands before the site ever asks you to compare specs.
+              </p>
+            </article>
+
+            <article
+              class="journey-step tilt-card"
+              data-journey-step="1"
+              data-reveal
+              data-cursor-text="Stage"
+              style="--reveal-delay: 140ms"
+            >
+              <span class="journey-step__index">02</span>
+              <h3>Narrow the fit without choice fatigue</h3>
+              <p>
+                Filters, fit labels, and curated presets keep the decision set
+                tight, so you can move fast without second-guessing hardware compatibility.
+              </p>
+            </article>
+
+            <article
+              class="journey-step tilt-card"
+              data-journey-step="2"
+              data-reveal
+              data-cursor-text="Stage"
+              style="--reveal-delay: 200ms"
+            >
+              <span class="journey-step__index">03</span>
+              <h3>Adjust the design only when you care enough to tune it</h3>
+              <p>
+                Presets remove blank-canvas pressure, while the lab lets you
+                refine layout, finish, glow, and complexity once you are already invested.
+              </p>
+            </article>
+
+            <article
+              class="journey-step tilt-card"
+              data-journey-step="3"
+              data-reveal
+              data-cursor-text="Stage"
+              style="--reveal-delay: 260ms"
+            >
+              <span class="journey-step__index">04</span>
+              <h3>Inspect the applied result from every angle</h3>
+              <p>
+                HD applied boards, close-up focus points, and live preview
+                states help you picture the final shelf presence instead of buying on imagination alone.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="shop-section" id="shop" data-tone="shop">
         <div class="section-heading section-heading--row" data-reveal>
           <div>
@@ -387,12 +491,12 @@
       <section class="template-section" id="template-lab" data-tone="template">
         <div class="section-heading section-heading--row" data-reveal>
           <div>
-            <p class="eyebrow">PlayStation template lab</p>
-            <h2>Start with a preset you love or build your own PlayStation template.</h2>
+            <p class="eyebrow">Design lab</p>
+            <h2>Start from a preset or build a wrap system that actually feels like yours.</h2>
           </div>
           <p class="section-note">
-            Start with a preset already in the drop, then tune the palette,
-            finish, and controller sync until the whole setup feels like yours.
+            Start with a proven drop, then control fit, layout, finish,
+            signature tag, and view angle until the final package feels personal.
           </p>
         </div>
 
@@ -403,7 +507,7 @@
             data-cursor-text="Tune"
           >
             <div class="builder-control-group">
-              <span>1. Choose PlayStation fit</span>
+              <span>1. Choose hardware fit</span>
               <div class="toggle-row" id="template-type-toggle"></div>
             </div>
 
@@ -418,7 +522,7 @@
             </div>
 
             <div class="builder-control-group">
-              <span>4. Refine the template</span>
+              <span>4. Build the skin system</span>
               <div class="template-control-grid">
                 <section class="template-control-card">
                   <small>Base tone</small>
@@ -433,6 +537,11 @@
                 <section class="template-control-card">
                   <small>Secondary glow</small>
                   <div class="template-swatch-group" id="template-secondary-swatches"></div>
+                </section>
+
+                <section class="template-control-card">
+                  <small>Macro layout</small>
+                  <div class="template-choice-grid" id="template-layout-grid"></div>
                 </section>
 
                 <section class="template-control-card">
@@ -451,6 +560,21 @@
                 </section>
 
                 <section class="template-control-card template-control-card--full">
+                  <small>Signature tag</small>
+                  <label class="template-text-field" for="template-tag-input">
+                    <span>Add a short mark to the live render</span>
+                    <input
+                      id="template-tag-input"
+                      class="template-tag-input"
+                      type="text"
+                      maxlength="10"
+                      value="Night 06"
+                      data-cursor-text="Type"
+                    />
+                  </label>
+                </section>
+
+                <section class="template-control-card template-control-card--full">
                   <small>Glow level</small>
                   <label class="template-slider-row" for="template-glow-range">
                     <input
@@ -463,6 +587,22 @@
                       value="84"
                     />
                     <span id="template-glow-value">84%</span>
+                  </label>
+                </section>
+
+                <section class="template-control-card template-control-card--full">
+                  <small>Detail density</small>
+                  <label class="template-slider-row" for="template-detail-range">
+                    <input
+                      id="template-detail-range"
+                      class="template-glow-range"
+                      type="range"
+                      min="30"
+                      max="100"
+                      step="1"
+                      value="76"
+                    />
+                    <span id="template-detail-value">76%</span>
                   </label>
                 </section>
               </div>
@@ -479,8 +619,8 @@
               <span class="bundle-label" id="template-preview-kicker">Preset mode</span>
               <h3 id="template-preview-title">Neon Heist Preset</h3>
               <p id="template-preview-copy">
-                See how a vivid PlayStation wrap system could look in your room
-                with matching controller energy and dramatic shelf presence.
+                See how a tuned wrap system could look in your room with
+                matching controller energy and a finish that feels camera-ready.
               </p>
             </div>
 
@@ -506,13 +646,23 @@
               <div class="template-cutlist" id="template-cutlist"></div>
             </div>
 
+            <div class="template-preview-toolbar">
+              <small>Applied view</small>
+              <div class="template-choice-grid template-choice-grid--toolbar" id="template-view-grid"></div>
+            </div>
+
             <div class="template-summary">
               <div class="template-summary__meta" id="template-summary-meta"></div>
 
               <div class="bundle-bottom template-summary__bottom">
                 <div class="bundle-price">
-                  <span>Template path</span>
+                  <span>Build path</span>
                   <strong id="template-summary-mode">Use preset</strong>
+                </div>
+
+                <div class="bundle-price bundle-price--secondary">
+                  <span>Build code</span>
+                  <strong id="template-build-code">NS-PS5-NEON</strong>
                 </div>
 
                 <a
@@ -524,41 +674,6 @@
                 </a>
               </div>
             </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="spotlight-section" data-tone="spotlight">
-        <div
-          class="spotlight-card spotlight-card--large tilt-card"
-          data-reveal
-          data-cursor-text="Spotlight"
-        >
-          <p class="eyebrow">PS5 highlight</p>
-          <h2>Your PS5 silhouette does half the flexing before the lights even hit.</h2>
-          <p>
-            Skins grab attention, but matching faceplates create the full-body
-            transformation you notice the second you look across your room.
-          </p>
-        </div>
-
-        <div class="spotlight-stack">
-          <article class="spotlight-card tilt-card" data-reveal data-cursor-text="Spotlight">
-            <p class="eyebrow">Series X highlight</p>
-            <h3>Your Xbox wrap should feel monolithic, not busy.</h3>
-            <p>
-              The right Series X skin keeps your tower clean and cinematic with
-              disciplined contrast and tight edge coverage.
-            </p>
-          </article>
-
-          <article class="spotlight-card tilt-card" data-reveal data-cursor-text="Spotlight">
-            <p class="eyebrow">Room setup effect</p>
-            <h3>Your LEDs, desk mat, and thumbnails should all feel connected.</h3>
-            <p>
-              That visual harmony is what makes your setup look expensive
-              instead of randomly decorated.
-            </p>
           </article>
         </div>
       </section>
@@ -669,7 +784,9 @@
         </button>
 
         <div class="product-modal__media">
-          <img id="product-modal-image" src="" alt="" />
+          <div class="product-modal__image-frame" id="product-modal-frame">
+            <img id="product-modal-image" src="" alt="" />
+          </div>
         </div>
 
         <div class="product-modal__copy">
@@ -677,6 +794,17 @@
           <h2 id="product-modal-title"></h2>
           <p class="product-modal__view-label" id="product-modal-view-label"></p>
           <p class="product-modal__description" id="product-modal-description"></p>
+
+          <div class="product-modal__focuses" id="product-modal-focuses"></div>
+
+          <button
+            class="button button-primary magnetic-target product-modal__customize"
+            id="product-modal-customize"
+            type="button"
+            data-cursor-text="Custom"
+          >
+            Customize This Direction
+          </button>
 
           <div class="product-modal__thumbs" id="product-modal-thumbs"></div>
         </div>

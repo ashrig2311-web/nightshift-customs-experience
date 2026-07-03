@@ -355,6 +355,15 @@ const templateTypes = [
     surface: "faceplate",
     coverage: "Slim faceplate swap",
   },
+  {
+    id: "xbox-skin",
+    label: "Xbox Series X Skin",
+    shortLabel: "Series X Skin",
+    fit: "Xbox Series X",
+    model: "xbox",
+    surface: "skin",
+    coverage: "Three-panel tower wrap",
+  },
 ];
 
 const templatePresets = [
@@ -369,9 +378,13 @@ const templatePresets = [
     accent: "#ff5e95",
     secondary: "#56e7ff",
     pattern: "circuit",
+    layout: "vector",
     finish: "gloss",
     glow: 84,
+    detail: 82,
+    view: "hero",
     controller: "match",
+    tag: "Night 06",
     summary:
       "Choose this if you want your setup to feel vivid, electric, and instantly camera-ready.",
   },
@@ -386,9 +399,13 @@ const templatePresets = [
     accent: "#c7ff63",
     secondary: "#56e7ff",
     pattern: "gradient",
+    layout: "halo",
     finish: "satin",
     glow: 68,
+    detail: 64,
+    view: "hero",
     controller: "split",
+    tag: "Chrome",
     summary:
       "Choose this if you want your setup to feel curated, cool-toned, and quietly expensive.",
   },
@@ -403,9 +420,13 @@ const templatePresets = [
     accent: "#ffd4f1",
     secondary: "#56e7ff",
     pattern: "pearl",
+    layout: "split",
     finish: "satin",
     glow: 72,
+    detail: 58,
+    view: "front",
     controller: "minimal",
+    tag: "Prism",
     summary:
       "Choose this if you want your plates to carry the drama while the rest of the setup stays polished.",
   },
@@ -420,9 +441,13 @@ const templatePresets = [
     accent: "#ff9355",
     secondary: "#ff5e95",
     pattern: "gradient",
+    layout: "sweep",
     finish: "gloss",
     glow: 78,
+    detail: 74,
+    view: "hero",
     controller: "match",
+    tag: "Sunset",
     summary:
       "Choose this if you want your Slim setup to look warmer, louder, and perfect under LED lighting.",
   },
@@ -437,11 +462,78 @@ const templatePresets = [
     accent: "#c7ff63",
     secondary: "#56e7ff",
     pattern: "shadow-grid",
+    layout: "halo",
     finish: "soft-touch",
     glow: 58,
+    detail: 46,
+    view: "port",
     controller: "minimal",
+    tag: "After",
     summary:
       "Choose this if you want your Slim setup to stay dark, premium, and controlled instead of flashy.",
+  },
+  {
+    id: "midnight-run-seriesx",
+    type: "xbox-skin",
+    title: "Midnight Run",
+    badge: "Best Seller",
+    image: "./assets/product-renders/midnight-run-seriesx.png",
+    imageAlt: "Midnight Run preset thumbnail for Xbox Series X skin template",
+    base: "#06080f",
+    accent: "#56e7ff",
+    secondary: "#1f2742",
+    pattern: "shadow-grid",
+    layout: "sweep",
+    finish: "satin",
+    glow: 66,
+    detail: 62,
+    view: "port",
+    controller: "minimal",
+    tag: "Midrun",
+    summary:
+      "Choose this if you want your Series X to feel monolithic, restrained, and still premium under low light.",
+  },
+  {
+    id: "pink-slip-seriesx",
+    type: "xbox-skin",
+    title: "Pink Slip",
+    badge: "High Contrast",
+    image: "./assets/product-renders/pink-slip-seriesx.png",
+    imageAlt: "Pink Slip preset thumbnail for Xbox Series X skin template",
+    base: "#11131d",
+    accent: "#ff5e95",
+    secondary: "#ff9355",
+    pattern: "circuit",
+    layout: "split",
+    finish: "gloss",
+    glow: 80,
+    detail: 78,
+    view: "hero",
+    controller: "split",
+    tag: "Slip",
+    summary:
+      "Choose this if you want maximum shelf impact with a color story that feels sharp instead of chaotic.",
+  },
+  {
+    id: "blackout-district",
+    type: "xbox-skin",
+    title: "Blackout District",
+    badge: "Stealth Choice",
+    image: "./assets/product-renders/blackout-district-seriesx.png",
+    imageAlt: "Blackout District preset thumbnail for Xbox Series X skin template",
+    base: "#0a0d16",
+    accent: "#c7ff63",
+    secondary: "#2c3654",
+    pattern: "shadow-grid",
+    layout: "halo",
+    finish: "soft-touch",
+    glow: 52,
+    detail: 42,
+    view: "front",
+    controller: "minimal",
+    tag: "Stealth",
+    summary:
+      "Choose this if you want a darker custom tower that reads expensive on the second look, not the first shout.",
   },
 ];
 
@@ -476,6 +568,13 @@ const templatePatternOptions = [
   { id: "shadow-grid", label: "Shadow Grid" },
 ];
 
+const templateLayoutOptions = [
+  { id: "sweep", label: "Sweep" },
+  { id: "split", label: "Split Spine" },
+  { id: "halo", label: "Halo Frame" },
+  { id: "vector", label: "Vector Arc" },
+];
+
 const templateFinishOptions = [
   { id: "gloss", label: "Gloss" },
   { id: "satin", label: "Satin" },
@@ -486,6 +585,71 @@ const templateControllerOptions = [
   { id: "match", label: "Match" },
   { id: "split", label: "Split-Tone" },
   { id: "minimal", label: "Console-First" },
+];
+
+const templateViewOptions = [
+  { id: "hero", label: "Hero" },
+  { id: "front", label: "Front" },
+  { id: "port", label: "Port Side" },
+  { id: "controller", label: "Controller" },
+];
+
+const galleryFocusPresets = {
+  applied360: [
+    { id: "overview", label: "Full Board", scale: 1, panX: "0%", panY: "0%" },
+    { id: "front-left", label: "Hero Angle", scale: 1.58, panX: "18%", panY: "18%" },
+    { id: "front-right", label: "Port Side", scale: 1.58, panX: "-18%", panY: "18%" },
+    { id: "macro", label: "Close Detail", scale: 1.64, panX: "-18%", panY: "-18%" },
+  ],
+  package: [
+    { id: "overview", label: "Package", scale: 1, panX: "0%", panY: "0%" },
+    { id: "hero", label: "Applied Hero", scale: 1.22, panX: "-10%", panY: "4%" },
+    { id: "cut-kit", label: "Cut Pieces", scale: 1.5, panX: "20%", panY: "22%" },
+    { id: "macro", label: "Texture Crop", scale: 1.5, panX: "22%", panY: "-18%" },
+  ],
+};
+
+const journeySteps = [
+  {
+    kicker: "Stage 01",
+    meter: "25%",
+    title: "See the silhouette first.",
+    copy:
+      "The experience opens with the transformed setup so the reward feels immediate before technical details start asking for effort.",
+    chips: ["Visual payoff first", "Status signal", "Room-ready energy"],
+    accent: "rgba(255, 94, 149, 0.34)",
+    secondary: "rgba(86, 231, 255, 0.28)",
+  },
+  {
+    kicker: "Stage 02",
+    meter: "50%",
+    title: "Filter fast, without losing confidence.",
+    copy:
+      "Fit labels, category filters, and a tight preset set keep you moving quickly while still feeling sure the choice is compatible.",
+    chips: ["Reduced overload", "Fit certainty", "Shortlist momentum"],
+    accent: "rgba(255, 147, 85, 0.3)",
+    secondary: "rgba(86, 231, 255, 0.2)",
+  },
+  {
+    kicker: "Stage 03",
+    meter: "75%",
+    title: "Tune the finish only after the direction already feels right.",
+    copy:
+      "Preset-led customization removes blank-canvas friction, then lets you refine layout, finish, glow, and complexity when you are ready.",
+    chips: ["Preset starting points", "Perceived control", "No gimmick controls"],
+    accent: "rgba(199, 255, 99, 0.28)",
+    secondary: "rgba(86, 231, 255, 0.22)",
+  },
+  {
+    kicker: "Stage 04",
+    meter: "100%",
+    title: "Inspect the applied result from every angle.",
+    copy:
+      "HD applied boards, focus points, and live preview states help you imagine ownership instead of mentally filling in the gaps.",
+    chips: ["Applied certainty", "Ownership cue", "HD detail check"],
+    accent: "rgba(86, 231, 255, 0.3)",
+    secondary: "rgba(255, 94, 149, 0.22)",
+  },
 ];
 
 const productGrid = document.getElementById("product-grid");
@@ -513,28 +677,43 @@ const productModalLabel = document.getElementById("product-modal-label");
 const productModalTitle = document.getElementById("product-modal-title");
 const productModalViewLabel = document.getElementById("product-modal-view-label");
 const productModalDescription = document.getElementById("product-modal-description");
+const productModalFocuses = document.getElementById("product-modal-focuses");
 const productModalThumbs = document.getElementById("product-modal-thumbs");
 const productModalPrev = document.getElementById("product-modal-prev");
 const productModalNext = document.getElementById("product-modal-next");
+const productModalCustomize = document.getElementById("product-modal-customize");
 const templateTypeToggle = document.getElementById("template-type-toggle");
 const templateModeToggle = document.getElementById("template-mode-toggle");
 const templatePresetList = document.getElementById("template-preset-list");
 const templateBaseSwatches = document.getElementById("template-base-swatches");
 const templateAccentSwatches = document.getElementById("template-accent-swatches");
 const templateSecondarySwatches = document.getElementById("template-secondary-swatches");
+const templateLayoutGrid = document.getElementById("template-layout-grid");
 const templatePatternGrid = document.getElementById("template-pattern-grid");
 const templateFinishGrid = document.getElementById("template-finish-grid");
 const templateControllerGrid = document.getElementById("template-controller-grid");
+const templateTagInput = document.getElementById("template-tag-input");
 const templateGlowRange = document.getElementById("template-glow-range");
 const templateGlowValue = document.getElementById("template-glow-value");
+const templateDetailRange = document.getElementById("template-detail-range");
+const templateDetailValue = document.getElementById("template-detail-value");
 const templatePreviewCard = document.getElementById("template-preview-card");
 const templatePreviewStage = document.getElementById("template-preview-stage");
 const templatePreviewKicker = document.getElementById("template-preview-kicker");
 const templatePreviewTitle = document.getElementById("template-preview-title");
 const templatePreviewCopy = document.getElementById("template-preview-copy");
+const templateViewGrid = document.getElementById("template-view-grid");
 const templateSummaryMeta = document.getElementById("template-summary-meta");
 const templateSummaryMode = document.getElementById("template-summary-mode");
+const templateBuildCode = document.getElementById("template-build-code");
 const templateCutlist = document.getElementById("template-cutlist");
+const journeyPanel = document.getElementById("journey-panel");
+const journeyKicker = document.getElementById("journey-kicker");
+const journeyMeter = document.getElementById("journey-meter");
+const journeyTitle = document.getElementById("journey-title");
+const journeyCopy = document.getElementById("journey-copy");
+const journeyChips = document.getElementById("journey-chips");
+const journeyStepNodes = document.querySelectorAll("[data-journey-step]");
 const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -552,10 +731,14 @@ const templateState = {
   base: defaultTemplatePreset.base,
   accent: defaultTemplatePreset.accent,
   secondary: defaultTemplatePreset.secondary,
+  layout: defaultTemplatePreset.layout,
   pattern: defaultTemplatePreset.pattern,
   finish: defaultTemplatePreset.finish,
   glow: defaultTemplatePreset.glow,
+  detail: defaultTemplatePreset.detail,
+  view: defaultTemplatePreset.view,
   controller: defaultTemplatePreset.controller,
+  tag: defaultTemplatePreset.tag,
 };
 
 const cursorState = {
@@ -580,6 +763,7 @@ const signalState = {
 const modalState = {
   productId: null,
   viewIndex: 0,
+  focusIndex: 0,
 };
 
 const productLookup = new Map(products.map((product) => [product.id, product]));
@@ -590,11 +774,13 @@ function getProductGallery(product) {
       label: "HD Applied 360",
       src: product.applied360,
       alt: product.applied360Alt,
+      kind: "applied360",
     },
     {
       label: "Package Overview",
       src: product.image,
       alt: product.imageAlt,
+      kind: "package",
     },
   ];
 }
@@ -633,6 +819,41 @@ function getTemplateOptionLabel(options, id) {
   return options.find((option) => option.id === id)?.label || "";
 }
 
+function getGalleryFocuses(kind) {
+  return galleryFocusPresets[kind] || galleryFocusPresets.package;
+}
+
+function getSanitizedTemplateTag() {
+  return (templateState.tag || "")
+    .replace(/[^a-z0-9 ]/gi, "")
+    .trim()
+    .slice(0, 10);
+}
+
+function buildTemplateCode(type, preset) {
+  const typeCode =
+    type?.id === "ps5-skin"
+      ? "PS5"
+      : type?.id === "ps5-faceplate"
+        ? "PLATE"
+        : type?.id === "ps5-slim-skin"
+          ? "SLIM"
+          : type?.id === "ps5-slim-faceplate"
+            ? "SLATE"
+            : "XSX";
+  const presetCode = (preset?.title || "Custom")
+    .replace(/[^a-z0-9]/gi, "")
+    .slice(0, 5)
+    .toUpperCase();
+  const layoutCode = templateState.layout.slice(0, 2).toUpperCase();
+  const tagCode = (getSanitizedTemplateTag() || "CUSTOM")
+    .replace(/\s+/g, "")
+    .slice(0, 4)
+    .toUpperCase();
+
+  return `NS-${typeCode}-${presetCode || "CSTM"}-${layoutCode}-${tagCode}`;
+}
+
 function getTemplateTypeIdForProduct(product) {
   if (product.category === "ps5-skin" && product.platform === "ps5") {
     return "ps5-skin";
@@ -648,6 +869,10 @@ function getTemplateTypeIdForProduct(product) {
 
   if (product.category === "ps5-faceplate" && product.platform === "ps5-slim") {
     return "ps5-slim-faceplate";
+  }
+
+  if (product.category === "xbox-skin") {
+    return "xbox-skin";
   }
 
   return null;
@@ -678,10 +903,14 @@ function applyTemplatePreset(presetId, { setMode = true, render = true } = {}) {
   templateState.base = preset.base;
   templateState.accent = preset.accent;
   templateState.secondary = preset.secondary;
+  templateState.layout = preset.layout;
   templateState.pattern = preset.pattern;
   templateState.finish = preset.finish;
   templateState.glow = preset.glow;
+  templateState.detail = preset.detail;
+  templateState.view = preset.view;
   templateState.controller = preset.controller;
+  templateState.tag = preset.tag;
 
   if (setMode) {
     templateState.mode = "preset";
@@ -762,13 +991,16 @@ function renderTemplateLab() {
     !templateTypeToggle ||
     !templateModeToggle ||
     !templatePresetList ||
+    !templateLayoutGrid ||
     !templatePreviewStage ||
     !templatePreviewCard ||
     !templatePreviewKicker ||
     !templatePreviewTitle ||
     !templatePreviewCopy ||
+    !templateViewGrid ||
     !templateSummaryMeta ||
     !templateSummaryMode ||
+    !templateBuildCode ||
     !templateCutlist
   ) {
     return;
@@ -776,9 +1008,12 @@ function renderTemplateLab() {
 
   const type = getTemplateType(templateState.type);
   const preset = getTemplatePreset(templateState.presetId);
+  const layoutLabel = getTemplateOptionLabel(templateLayoutOptions, templateState.layout);
   const patternLabel = getTemplateOptionLabel(templatePatternOptions, templateState.pattern);
   const finishLabel = getTemplateOptionLabel(templateFinishOptions, templateState.finish);
   const controllerLabel = getTemplateOptionLabel(templateControllerOptions, templateState.controller);
+  const viewLabel = getTemplateOptionLabel(templateViewOptions, templateState.view);
+  const signatureTag = getSanitizedTemplateTag();
   const isPresetMode = templateState.mode === "preset";
 
   templateTypeToggle.innerHTML = templateTypes
@@ -854,6 +1089,12 @@ function renderTemplateLab() {
   );
 
   renderTemplateChoiceButtons(
+    templateLayoutGrid,
+    templateLayoutOptions,
+    templateState.layout,
+    "data-template-layout"
+  );
+  renderTemplateChoiceButtons(
     templatePatternGrid,
     templatePatternOptions,
     templateState.pattern,
@@ -871,6 +1112,13 @@ function renderTemplateLab() {
     templateState.controller,
     "data-template-controller"
   );
+  renderTemplateChoiceButtons(
+    templateViewGrid,
+    templateViewOptions,
+    templateState.view,
+    "data-template-view",
+    "View"
+  );
 
   if (templateGlowRange instanceof HTMLInputElement) {
     templateGlowRange.value = String(templateState.glow);
@@ -880,11 +1128,25 @@ function renderTemplateLab() {
     templateGlowValue.textContent = `${templateState.glow}%`;
   }
 
+  if (templateDetailRange instanceof HTMLInputElement) {
+    templateDetailRange.value = String(templateState.detail);
+  }
+
+  if (templateDetailValue) {
+    templateDetailValue.textContent = `${templateState.detail}%`;
+  }
+
+  if (templateTagInput instanceof HTMLInputElement) {
+    templateTagInput.value = templateState.tag;
+  }
+
   templatePreviewStage.dataset.model = type?.model || "original";
   templatePreviewStage.dataset.surface = type?.surface || "skin";
+  templatePreviewStage.dataset.layout = templateState.layout;
   templatePreviewStage.dataset.pattern = templateState.pattern;
   templatePreviewStage.dataset.finish = templateState.finish;
   templatePreviewStage.dataset.controller = templateState.controller;
+  templatePreviewStage.dataset.view = templateState.view;
   templatePreviewStage.style.setProperty("--template-base", templateState.base);
   templatePreviewStage.style.setProperty("--template-accent", templateState.accent);
   templatePreviewStage.style.setProperty("--template-secondary", templateState.secondary);
@@ -902,6 +1164,18 @@ function renderTemplateLab() {
       ? hexToRgba(templateState.accent, 0.34)
       : "rgba(255, 255, 255, 0.14)"
   );
+  templatePreviewStage.style.setProperty(
+    "--template-detail-opacity",
+    String(Math.max(0.24, templateState.detail / 125))
+  );
+  templatePreviewStage.style.setProperty(
+    "--template-detail-size",
+    `${Math.max(10, Math.round(44 - templateState.detail * 0.22))}px`
+  );
+  templatePreviewStage.style.setProperty(
+    "--template-detail-glow",
+    `${Math.max(10, Math.round(18 + templateState.detail * 0.28))}px`
+  );
 
   templatePreviewCard.style.setProperty(
     "--template-panel-accent",
@@ -912,29 +1186,46 @@ function renderTemplateLab() {
     hexToRgba(templateState.secondary, 0.12)
   );
 
+  const previewArtNodes = [...templatePreviewStage.querySelectorAll(".template-console__art, .template-controller__art")];
+
+  previewArtNodes.forEach((node, index) => {
+    if (!(node instanceof HTMLElement)) {
+      return;
+    }
+
+    node.dataset.tag = index === 0 || index === previewArtNodes.length - 1 ? signatureTag : "";
+  });
+
   templatePreviewKicker.textContent = isPresetMode
-    ? `${type?.fit || "PlayStation"} preset starting point`
-    : `${type?.fit || "PlayStation"} custom build`;
+    ? `${type?.fit || "Console"} preset launch point`
+    : `${type?.fit || "Console"} custom build`;
   templatePreviewTitle.textContent =
-    isPresetMode && preset ? `${preset.title} Preset` : `${type?.shortLabel || "PlayStation"} Custom Template`;
+    isPresetMode && preset ? `${preset.title} Preset` : `${type?.shortLabel || "Console"} Custom Template`;
   templatePreviewCopy.textContent =
     isPresetMode && preset
       ? preset.summary
-      : `Tune the ${type?.surface === "faceplate" ? "faceplate" : "wrap"} palette, finish, and controller sync until it feels right for your room, your LEDs, and your shelf shots.`;
+      : `Tune the ${type?.surface === "faceplate" ? "faceplate" : "wrap"} palette, ${layoutLabel.toLowerCase()} structure, ${finishLabel.toLowerCase()} finish, and ${viewLabel.toLowerCase()} view until the applied result feels right for your room, your LEDs, and your shelf shots.`;
 
   templateSummaryMeta.innerHTML = [
     type?.fit,
     type?.coverage,
+    layoutLabel,
     patternLabel,
     `${finishLabel} finish`,
-    controllerLabel,
+    `${controllerLabel} controller`,
+    `${templateState.detail}% detail`,
   ]
     .filter(Boolean)
     .map((item) => `<span>${item}</span>`)
     .join("");
 
-  templateSummaryMode.textContent = isPresetMode ? "Use preset" : "Build custom";
-  templateCutlist.innerHTML = getTemplateCutPieces(type, controllerLabel, finishLabel)
+  templateSummaryMode.textContent = isPresetMode ? "Preset-led build" : "Fully custom";
+  templateBuildCode.textContent = buildTemplateCode(type, preset);
+  templateCutlist.innerHTML = [
+    ...getTemplateCutPieces(type, controllerLabel, finishLabel),
+    `${layoutLabel} macro flow`,
+    signatureTag ? `Tag ${signatureTag}` : "No signature tag",
+  ]
     .map((item) => `<span>${item}</span>`)
     .join("");
 
@@ -956,10 +1247,14 @@ function setupTemplateLab() {
     !templateTypeToggle ||
     !templateModeToggle ||
     !templatePresetList ||
+    !templateLayoutGrid ||
     !templatePatternGrid ||
     !templateFinishGrid ||
     !templateControllerGrid ||
-    !(templateGlowRange instanceof HTMLInputElement)
+    !templateViewGrid ||
+    !(templateGlowRange instanceof HTMLInputElement) ||
+    !(templateDetailRange instanceof HTMLInputElement) ||
+    !(templateTagInput instanceof HTMLInputElement)
   ) {
     return;
   }
@@ -1063,6 +1358,24 @@ function setupTemplateLab() {
     renderTemplateLab();
   });
 
+  templateLayoutGrid.addEventListener("click", (event) => {
+    const target = event.target;
+
+    if (!(target instanceof HTMLElement)) {
+      return;
+    }
+
+    const button = target.closest("[data-template-layout]");
+
+    if (!(button instanceof HTMLElement)) {
+      return;
+    }
+
+    templateState.layout = button.dataset.templateLayout || templateState.layout;
+    templateState.mode = "custom";
+    renderTemplateLab();
+  });
+
   templateFinishGrid.addEventListener("click", (event) => {
     const target = event.target;
 
@@ -1099,8 +1412,38 @@ function setupTemplateLab() {
     renderTemplateLab();
   });
 
+  templateViewGrid.addEventListener("click", (event) => {
+    const target = event.target;
+
+    if (!(target instanceof HTMLElement)) {
+      return;
+    }
+
+    const button = target.closest("[data-template-view]");
+
+    if (!(button instanceof HTMLElement)) {
+      return;
+    }
+
+    templateState.view = button.dataset.templateView || templateState.view;
+    templateState.mode = "custom";
+    renderTemplateLab();
+  });
+
   templateGlowRange.addEventListener("input", () => {
     templateState.glow = Number(templateGlowRange.value);
+    templateState.mode = "custom";
+    renderTemplateLab();
+  });
+
+  templateDetailRange.addEventListener("input", () => {
+    templateState.detail = Number(templateDetailRange.value);
+    templateState.mode = "custom";
+    renderTemplateLab();
+  });
+
+  templateTagInput.addEventListener("input", () => {
+    templateState.tag = templateTagInput.value;
     templateState.mode = "custom";
     renderTemplateLab();
   });
@@ -1564,6 +1907,35 @@ function setupProductActions() {
   });
 }
 
+function renderProductModalFocuses(currentView) {
+  if (!productModalImage || !productModalFocuses) {
+    return;
+  }
+
+  const focuses = getGalleryFocuses(currentView.kind);
+  const activeFocus = focuses[modalState.focusIndex] || focuses[0];
+
+  productModalImage.dataset.viewKind = currentView.kind;
+  productModalImage.style.setProperty("--modal-image-scale", String(activeFocus.scale));
+  productModalImage.style.setProperty("--modal-image-pan-x", activeFocus.panX);
+  productModalImage.style.setProperty("--modal-image-pan-y", activeFocus.panY);
+
+  productModalFocuses.innerHTML = focuses
+    .map(
+      (focus, index) => `
+        <button
+          class="product-modal__focus magnetic-target ${index === modalState.focusIndex ? "is-active" : ""}"
+          type="button"
+          data-modal-focus-index="${index}"
+          data-cursor-text="Focus"
+        >
+          ${focus.label}
+        </button>
+      `
+    )
+    .join("");
+}
+
 function renderProductModalView() {
   if (
     !productModal ||
@@ -1572,6 +1944,7 @@ function renderProductModalView() {
     !productModalTitle ||
     !productModalDescription ||
     !productModalViewLabel ||
+    !productModalFocuses ||
     !productModalThumbs ||
     !productModalPrev ||
     !productModalNext
@@ -1594,6 +1967,7 @@ function renderProductModalView() {
   productModalTitle.textContent = product.title;
   productModalViewLabel.textContent = currentView.label;
   productModalDescription.textContent = product.description;
+  renderProductModalFocuses(currentView);
 
   productModalThumbs.innerHTML = gallery
     .map(
@@ -1611,6 +1985,15 @@ function renderProductModalView() {
     )
     .join("");
 
+  if (productModalCustomize instanceof HTMLButtonElement) {
+    const typeId = getTemplateTypeIdForProduct(product);
+    const presetId = getTemplatePreset(product.id)?.id || "";
+
+    productModalCustomize.hidden = !typeId;
+    productModalCustomize.dataset.templateType = typeId || "";
+    productModalCustomize.dataset.templatePreset = presetId;
+  }
+
   productModalPrev.disabled = modalState.viewIndex === 0;
   productModalNext.disabled = modalState.viewIndex === gallery.length - 1;
   registerMotionTargets();
@@ -1623,6 +2006,7 @@ function openProductModal(productId) {
 
   modalState.productId = productId;
   modalState.viewIndex = 0;
+  modalState.focusIndex = 0;
   renderProductModalView();
   productModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
@@ -1637,6 +2021,7 @@ function closeProductModal() {
   document.body.classList.remove("modal-open");
   modalState.productId = null;
   modalState.viewIndex = 0;
+  modalState.focusIndex = 0;
 }
 
 function shiftProductModalView(direction) {
@@ -1654,6 +2039,7 @@ function shiftProductModalView(direction) {
   }
 
   modalState.viewIndex = nextIndex;
+  modalState.focusIndex = 0;
   renderProductModalView();
 }
 
@@ -1662,6 +2048,7 @@ function setupProductModal() {
     !productModal ||
     !productModalBackdrop ||
     !productModalClose ||
+    !productModalFocuses ||
     !productModalThumbs ||
     !productModalPrev ||
     !productModalNext
@@ -1688,8 +2075,36 @@ function setupProductModal() {
     }
 
     modalState.viewIndex = Number(thumb.dataset.modalViewIndex || 0);
+    modalState.focusIndex = 0;
     renderProductModalView();
   });
+
+  productModalFocuses.addEventListener("click", (event) => {
+    const target = event.target;
+
+    if (!(target instanceof HTMLElement)) {
+      return;
+    }
+
+    const focusButton = target.closest("[data-modal-focus-index]");
+
+    if (!(focusButton instanceof HTMLElement)) {
+      return;
+    }
+
+    modalState.focusIndex = Number(focusButton.dataset.modalFocusIndex || 0);
+    renderProductModalView();
+  });
+
+  if (productModalCustomize instanceof HTMLButtonElement) {
+    productModalCustomize.addEventListener("click", () => {
+      const presetId = productModalCustomize.dataset.templatePreset || "";
+      const typeId = productModalCustomize.dataset.templateType || "";
+
+      closeProductModal();
+      focusTemplateLab({ presetId, typeId });
+    });
+  }
 
   document.addEventListener("keydown", (event) => {
     if (productModal.getAttribute("aria-hidden") !== "false") {
@@ -1742,6 +2157,65 @@ function duplicateTicker() {
   }
 
   tickerTrack.innerHTML = `${tickerTrack.innerHTML}${tickerTrack.innerHTML}`;
+}
+
+function renderJourneyPanel(stepIndex) {
+  if (!journeyPanel || !journeyKicker || !journeyMeter || !journeyTitle || !journeyCopy || !journeyChips) {
+    return;
+  }
+
+  const step = journeySteps[stepIndex] || journeySteps[0];
+
+  journeyPanel.dataset.step = String(stepIndex);
+  journeyPanel.style.setProperty("--journey-accent", step.accent);
+  journeyPanel.style.setProperty("--journey-secondary", step.secondary);
+  journeyKicker.textContent = step.kicker;
+  journeyMeter.textContent = step.meter;
+  journeyTitle.textContent = step.title;
+  journeyCopy.textContent = step.copy;
+  journeyChips.innerHTML = step.chips.map((chip) => `<span>${chip}</span>`).join("");
+
+  journeyStepNodes.forEach((node) => {
+    if (!(node instanceof HTMLElement)) {
+      return;
+    }
+
+    node.classList.toggle("is-active", Number(node.dataset.journeyStep) === stepIndex);
+  });
+}
+
+function setupJourneyExperience() {
+  if (!journeyPanel || !journeyStepNodes.length) {
+    return;
+  }
+
+  renderJourneyPanel(0);
+
+  if (!("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visibleEntries = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+      const activeEntry = visibleEntries[0];
+
+      if (!(activeEntry?.target instanceof HTMLElement)) {
+        return;
+      }
+
+      renderJourneyPanel(Number(activeEntry.target.dataset.journeyStep || 0));
+    },
+    {
+      threshold: [0.3, 0.55, 0.8],
+      rootMargin: "-18% 0px -24% 0px",
+    }
+  );
+
+  journeyStepNodes.forEach((node) => observer.observe(node));
 }
 
 function registerMotionTargets() {
@@ -1946,6 +2420,7 @@ setupTemplateLab();
 setupProductActions();
 setupProductModal();
 setupReveal();
+setupJourneyExperience();
 duplicateTicker();
 registerMotionTargets();
 setupToneObserver();
